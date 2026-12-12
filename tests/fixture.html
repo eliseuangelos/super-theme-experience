@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fixture de fidelidade</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/base.css">
+<!-- Mesma página nos dois modos: ?mode=raw (motor original direto) e ?mode=integrated (via Super Theme + adaptadores). -->
+<script>window.SuperThemeBoot={paths:{daynight:'../vendor/day-night-experience/component/day-night',alien:'../vendor/alien-invasion/js/alien-theme.js',zip:'../vendor/day-night-experience/tools/zip.js'}}</script>
+<script src="../js/super-theme.js"></script></head>
+<body><main class="wrap">
+<section class="hero"><h1>Fixture</h1><p class="lead">Página idêntica para comparar o motor original isolado com o motor integrado.</p><p class="row"><button class="btn" type="button">Primário</button><button class="btn alt" type="button">Contorno</button></p></section>
+<section><div class="grid">
+<article class="card"><h3>Card 1</h3><p class="muted">Texto de exemplo para a abdução.</p></article><article class="card"><h3>Card 2</h3><p class="muted">Mais um bloco de conteúdo.</p></article>
+<article class="card"><h3>Card 3</h3><p class="muted">Conteúdo adicional.</p></article><article class="card"><h3>Card 4</h3><p class="muted">Último card.</p></article></div></section>
+<section><form><label for="a">Campo</label><input id="a"><label for="b">Mensagem</label><textarea id="b" rows="3"></textarea></form></section>
+</main>
+<script>if(new URLSearchParams(location.search).get('mode')==='integrated'){var s=document.createElement('script');s.src='../js/adapters.js';document.body.appendChild(s);}</script>
+</body></html>

@@ -1,0 +1,120 @@
+/* =====================================================================
+   BASE · tipografia, layout e componentes (mobile-first, de 280 px a telas largas)
+   Só usa variáveis de cor (theme-day.css e theme-night.css).
+   ===================================================================== */
+:root{
+  --font-ui:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:clamp(16px,5vw,24px);
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip} /* rede de segurança: nada empurra a página para o lado */
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--color-background);color:var(--color-text);font:400 1rem/1.6 var(--font-ui);-webkit-font-smoothing:antialiased;overflow-wrap:break-word;transition:background .5s,color .5s}
+img,svg{max-width:100%}
+code,pre,.mono{font-family:var(--font-mono);font-size:.8125rem}
+:not(pre)>code{padding:1px 6px;border-radius:6px;background:var(--color-surface-2);overflow-wrap:anywhere}
+pre{margin:0;max-width:100%;padding:12px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;background:var(--color-surface-2);border:1px solid var(--color-border);line-height:1.65;tab-size:2}
+pre code{padding:0;background:none}
+a{color:var(--color-primary)}
+a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--color-primary);outline-offset:3px;border-radius:6px}
+
+/* Contêineres de página: margem lateral fluida e respeito às áreas seguras (notch) */
+.top,.wrap,.foot{width:100%;max-width:var(--page-max,880px);margin-inline:auto;padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+/* Colunas com mínimo 0: um bloco largo (código, texto sem quebra) rola dentro do seu cartão em vez de alargar a página */
+.wrap,.bwrap,.layout{grid-template-columns:minmax(0,1fr)}
+.wrap>*,.bwrap>*,.layout>*,.steps>*,.side>*,.hero>*,.card>*,.panel>*{min-width:0}
+
+/* Topo */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;padding-top:max(14px,env(safe-area-inset-top,0px))}
+.brand{display:inline-flex;align-items:center;gap:10px;min-width:0;color:var(--color-text-muted);text-decoration:none}
+.brand:hover{color:var(--color-text)}
+.brand img{flex:none;width:28px;height:28px;padding:3px;border-radius:8px;background:#f4f7fb;border:1px solid var(--color-border)}
+.cta{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:40px;padding:9px 16px;border-radius:10px;background:var(--color-primary);color:var(--color-on-primary);font:700 .8125rem/1.2 var(--font-ui);letter-spacing:.04em;text-align:center;text-decoration:none;white-space:nowrap}
+.cta:hover{filter:brightness(1.08)}
+
+/* Conteúdo */
+.wrap{display:grid;gap:clamp(28px,6vw,40px);padding-top:clamp(12px,4vw,40px);padding-bottom:48px}
+.hero{display:grid;justify-items:center;text-align:center;gap:14px;padding-block:clamp(4px,3vh,40px)}
+h1{margin:0;max-width:100%;font:800 clamp(1.7rem,7.2vw,3.1rem)/1.08 var(--font-ui);letter-spacing:-.03em;text-wrap:balance}
+h2{margin:0 0 14px;font:600 1.0625rem/1.3 var(--font-ui);letter-spacing:-.01em}
+h3{margin:0;font:600 1rem/1.3 var(--font-ui)}
+p{margin:0;max-width:min(56ch,100%);color:var(--color-text-muted)}
+.note{margin-top:10px;font-size:.875rem}
+.hero-btn{margin:12px 0 4px}
+.chip{max-width:100%;padding:4px 14px;border:1px solid var(--color-border);border-radius:99px;background:var(--color-surface);font-size:.875rem;text-align:center}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.duo{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card,.panel{min-width:0;display:grid;gap:12px;align-content:start;padding:clamp(14px,4vw,18px);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius)}
+.card.alt{background:var(--color-surface-2)}
+.panel{container-type:inline-size}
+.promo{display:grid;gap:12px;justify-items:start;padding:clamp(16px,5vw,22px);border:1px solid var(--color-border);border-radius:var(--radius);background:var(--color-surface-2)}
+.promo h2{margin:0;font-size:clamp(1.1rem,4.6vw,1.25rem)}
+
+/* Controles */
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-width:0;margin:0;padding:0;border:0}
+fieldset{min-width:0}
+.row label{display:inline-flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 16px;border:1px solid transparent;border-radius:10px;background:var(--color-primary);color:var(--color-on-primary);font:600 .9375rem/1.2 var(--font-ui);text-align:center;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--color-text);border-color:var(--color-border)}
+input[type=text]{display:block;width:100%;min-height:40px;margin-top:6px;padding:9px 12px;font:inherit;border-radius:10px;border:1px solid var(--color-border);background:var(--color-background);color:var(--color-text)}
+input[type=checkbox],input[type=radio]{flex:none;width:1.1rem;height:1.1rem;accent-color:var(--color-primary)}
+legend{margin-right:6px;padding:0;float:left;color:var(--color-text-muted)}
+
+/* Lista de informações: empilhada por padrão; em duas colunas quando o cartão tem largura */
+dl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 16px;margin:0}
+dt{color:var(--color-text-muted);font-size:.8125rem}
+dd{margin:0 0 10px;min-width:0;overflow-wrap:anywhere}
+dd:last-child{margin-bottom:0}
+@container (min-width:22rem){
+  dl{grid-template-columns:max-content minmax(0,1fr);gap:10px 16px}
+  dt{font-size:inherit}
+  dd{margin:0}
+}
+
+/* Rodapé: o mesmo nas duas páginas (empilhado no celular, duas colunas a partir de 640 px) */
+.foot{display:grid;gap:10px 24px;align-items:center;padding-top:24px;padding-bottom:max(32px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--color-border);color:var(--color-text-muted);font-size:.875rem}
+.foot>*{min-width:0}
+.foot p{max-width:none}
+.foot strong,.foot [aria-current=page]{color:var(--color-text);font-weight:600}
+.foot a{color:inherit;text-decoration:none}
+.foot a:hover{color:var(--color-text);text-decoration:underline;text-underline-offset:3px}
+.foot-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.foot-nav a{display:flex;align-items:center;min-height:44px}
+@media (min-width:640px){
+  .foot{grid-template-columns:minmax(0,1fr) auto}
+  .foot-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 20px}
+  .foot-nav a{min-height:32px}
+}
+
+/* Use em seu site */
+.use{display:grid;gap:14px}
+.use details{border:1px solid var(--color-border);border-radius:10px;background:var(--color-surface)}
+.use summary{display:flex;align-items:center;min-height:44px;padding:8px 14px;font-weight:600;cursor:pointer}
+.use details[open]>summary{border-bottom:1px solid var(--color-border)}
+.use details>:not(summary){margin:12px 14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border:1px solid var(--color-border);border-radius:99px;background:var(--color-surface);color:var(--color-text);font-size:.875rem;font-weight:600;text-decoration:none}
+.links a:hover{border-color:var(--color-primary)}
+
+/* Telas pequenas */
+@media (max-width:640px){
+  .row:has(>.btn){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+}
+@media (max-width:560px){
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.75rem}
+}
+@media (max-width:480px){
+  .top .cta{flex:1 1 100%}
+  .promo .cta{justify-self:stretch}
+}
+@media (max-width:340px){
+  .cta{white-space:normal}
+  .btn{padding-inline:12px}
+}
+/* Toque: alvos de pelo menos 44 px */
+@media (pointer:coarse){
+  .btn,.cta,input[type=text],.links a{min-height:44px}
+  .row label,label.row{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){body{transition:none}}

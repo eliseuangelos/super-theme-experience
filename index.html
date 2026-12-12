@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUPER THEME EXPERIENCE — Original Experiences. Unlimited Themes.</title>
+<meta name="description" content="Plataforma universal de temas: integra Day & Night Experience e Alien Invasion (originais, preservados) a nove novos temas, com construtor e exportação.">
+<meta name="author" content="Eliseu Fernandes Laurindo">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🖌%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/base.css">
+<!-- No <head> e síncrono: aplica o tema salvo antes da primeira pintura (sem flash). -->
+<script src="js/super-theme.js"></script>
+</head>
+<body>
+<header class="nav">
+  <span class="brand">🖌 SUPER THEME EXPERIENCE</span>
+  <nav aria-label="Principal">
+    <a href="#temas">Temas</a><a href="#componentes">Componentes</a><a href="#animacoes">Animações</a><a href="#originais">Originais</a><a href="#creditos">Créditos</a>
+    <button class="btn alt" id="open-builder" type="button">🛠 Theme Builder</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <p class="eyebrow">Original Experiences · Unlimited Themes · One Unified Platform</p>
+  <h1>SUPER THEME EXPERIENCE</h1>
+  <p class="mono"><span class="typed">&gt; super-theme --init --engine=ready</span></p>
+  <p class="lead">Uma única interface que assume doze identidades. Day, Night e Alien Invasion rodam com os motores originais; nove temas novos, um construtor de híbridos e exportação completam a plataforma. Use o pincel no canto da tela.</p>
+  <p class="row"><button class="btn" data-theme="alien" type="button">👽 Iniciar Alien Invasion</button><button class="btn alt" data-theme="hacker" type="button">💻 Hacker</button><button class="btn ghost" data-theme="night" type="button">🌙 Night</button></p>
+  <p class="muted">Tema atual: <strong data-bind="name">—</strong> · <span class="badge" data-bind="cat">—</span></p>
+</div></section>
+
+<section id="temas"><div class="wrap">
+  <h2>Comparação dos temas</h2>
+  <p class="muted">Cada miniatura mostra a paleta do tema; o botão aplica na página inteira.</p>
+  <div class="grid" id="gallery"></div>
+</div></section>
+
+<section id="componentes"><div class="wrap">
+  <h2>Componentes</h2>
+  <div class="grid">
+    <article class="card"><h3>Botões</h3><p class="row"><button class="btn" type="button">Primário</button><button class="btn alt" type="button">Contorno</button><button class="btn sec" type="button">Secundário</button><button class="btn ghost" type="button">Discreto</button><button class="btn" disabled type="button">Desativado</button></p><p><span class="badge">novo</span> <span class="badge">beta</span> <a href="#temas">Link de exemplo</a></p></article>
+    <article class="card"><h3>Formulário</h3>
+      <form id="form" autocomplete="off"><label for="f-nome">Nome</label><input id="f-nome" placeholder="Seu nome"><label for="f-mail">E-mail</label><input id="f-mail" type="email" placeholder="voce@exemplo.com">
+      <label for="f-sel">Interesse</label><select id="f-sel"><option>Temas prontos</option><option>Theme Builder</option><option>Exportação</option></select>
+      <label for="f-msg">Mensagem</label><textarea id="f-msg" rows="2" placeholder="Escreva algo e troque de tema: nada se perde"></textarea>
+      <label class="chk"><input type="checkbox" id="f-ok"> Aceito os termos</label><label for="f-range">Volume</label><input id="f-range" type="range" min="0" max="100" value="40">
+      <p><button class="btn" type="submit">Enviar</button></p><p class="alert" id="form-status" role="status" hidden></p></form></article>
+    <article class="card"><h3>Busca e tabela</h3><label for="q">Pesquisar</label><input id="q" type="search" placeholder="Filtrar temas…">
+      <div class="tbl"><table><thead><tr><th>Tema</th><th>Motor</th><th>Efeito</th></tr></thead><tbody id="tbl"></tbody></table></div></article>
+  </div>
+  <div class="grid" style="margin-top:1rem">
+    <article class="panel"><h3>Abas</h3><div class="tabs" role="tablist"><button class="btn" role="tab" aria-selected="true" aria-controls="p1" id="t1" type="button">Visão</button><button class="btn ghost" role="tab" aria-selected="false" aria-controls="p2" id="t2" type="button">Código</button></div>
+      <div id="p1" role="tabpanel" aria-labelledby="t1"><p>O mesmo HTML, com tokens <code>--st-*</code>, assume cada identidade.</p></div>
+      <div id="p2" role="tabpanel" aria-labelledby="t2" hidden><pre><code>SuperTheme.setTheme("hacker");
+SuperTheme.getCurrentTheme();</code></pre></div></article>
+    <article class="panel"><h3>Modal</h3><p class="muted">Diálogo nativo, acessível por teclado.</p><button class="btn" id="open-dlg" type="button">Abrir modal</button>
+      <dialog id="dlg" aria-labelledby="dlg-t"><h3 id="dlg-t">Modal de exemplo</h3><p>Também responde aos tokens do tema ativo.</p><p class="row"><button class="btn" id="close-dlg" type="button">Fechar</button></p></dialog></article>
+    <article class="panel"><h3>Alerta</h3><p class="alert" role="note">Trocar de tema não destrói os dados do formulário nem o estado dos componentes.</p></article>
+  </div>
+</div></section>
+
+<section id="animacoes"><div class="wrap">
+  <h2>Área de animações</h2>
+  <div class="grid">
+    <article class="card"><h3>Efeito atual</h3><p>Tema: <strong data-bind="name">—</strong><br>Efeito: <code data-bind="fx">—</code></p><p class="muted">Cada tema nativo traz o seu efeito (Canvas 2D ou CSS). Os motores originais usam as próprias animações. Apenas um loop de animação roda por vez.</p></article>
+    <article class="card"><h3>Controles</h3><label class="chk"><input type="checkbox" id="anim-on"> Animações ligadas</label><label for="fx-int">Intensidade</label><input id="fx-int" type="range" min="0.1" max="1" step="0.05"><label for="fx-speed">Velocidade</label><input id="fx-speed" type="range" min="0.25" max="3" step="0.05">
+      <p class="muted">Respeita <code>prefers-reduced-motion</code>. O Alto Contraste nunca anima sozinho.</p></article>
+  </div>
+</div></section>
+
+<section id="originais"><div class="wrap">
+  <h2>Os motores originais</h2>
+  <div class="grid">
+    <article class="card"><h3>☀️🌙 Day &amp; Night Experience</h3><p>Executa o <code>day-night.js</code> original (modo cinematográfico, Terra em Canvas). Nenhuma linha foi alterada; o gerenciador só usa a API pública do projeto.</p><p class="row"><button class="btn alt" data-theme="day" type="button">Day</button><button class="btn alt" data-theme="night" type="button">Night</button></p><p><a href="https://github.com/eliseuangelos/day-night-experience">Repositório original</a></p></article>
+    <article class="card"><h3>👽 Alien Invasion</h3><p>Executa o <code>alien-theme.js</code> original: alerta, nave, raio, abdução, sobrecarga, explosão e materialização. <kbd>Esc</kbd> cancela e restaura a página.</p><p class="row"><button class="btn alt" data-theme="alien" type="button">Invadir</button></p><p><a href="https://github.com/eliseuangelos/alien-invasion">Repositório original</a></p></article>
+  </div>
+</div></section>
+</main>
+
+<footer id="creditos"><div class="wrap">
+  <p><strong>SUPER THEME EXPERIENCE</strong> — criado, desenvolvido e mantido pelo autor original dos projetos <em>Day &amp; Night Experience</em> e <em>Alien Invasion</em>: <strong>Eliseu Fernandes Laurindo</strong>.</p>
+  <p><a href="https://eliseuangelos.github.io/">eliseuangelos.github.io</a> · <a href="https://github.com/eliseuangelos/day-night-experience">day-night-experience</a> · <a href="https://github.com/eliseuangelos/alien-invasion">alien-invasion</a> · <a href="CREDITS.md">Créditos</a> · Licença MIT</p>
+</div></footer>
+
+<script src="js/adapters.js"></script>
+<script src="js/export.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/demo.js"></script>
+</body>
+</html>

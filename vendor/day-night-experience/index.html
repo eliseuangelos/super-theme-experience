@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alternador Dia e Noite com Efeito da Terra | DAY &amp; NIGHT</title>
+<meta name="description" content="Adicione modo claro e escuro ao seu site com uma transição cinematográfica da Terra. Experimente o alternador dia e noite e personalize seu próprio botão.">
+<meta name="author" content="Eliseu Fernandes Laurindo">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="language" content="pt-BR">
+
+<!-- URL CANÔNICA -->
+<link rel="canonical" href="https://eliseuangelos.github.io/day-night-experience/">
+
+<!-- OPEN GRAPH / FACEBOOK / WHATSAPP -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="DAY &amp; NIGHT EXPERIENCE">
+<meta property="og:title" content="Alternador Dia e Noite com Efeito da Terra | DAY &amp; NIGHT">
+<meta property="og:description" content="Experimente um alternador de tema claro e escuro com transição cinematográfica da Terra. Personalize o botão e descubra uma nova maneira de alternar os temas do seu site.">
+<meta property="og:url" content="https://eliseuangelos.github.io/day-night-experience/">
+
+<!-- TWITTER / X -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Alternador Dia e Noite com Efeito da Terra">
+<meta name="twitter:description" content="Alternador de tema claro e escuro com animação cinematográfica da Terra e personalização para sites.">
+
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="https://eliseuangelos.github.io/assets/icons/favicon.svg">
+<link rel="apple-touch-icon" href="https://eliseuangelos.github.io/assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap">
+<script src="assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="component/day-night.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand mono" href="https://eliseuangelos.github.io/" aria-label="eliseu.angelos">
+    <img src="https://eliseuangelos.github.io/assets/icons/brand-symbol.svg" alt="" width="28" height="28" onerror="this.style.display='none'">eliseu.angelos
+  </a>
+  <a class="cta" href="construtor/">CRIAR MEU ALTERNADOR</a>
+</header>
+<main class="wrap">
+  <header class="hero">
+    <h1>DAY &amp; NIGHT EXPERIENCE</h1>
+    <p>Um clique e a Terra gira: a luz atravessa o planeta e a página amanhece ou anoitece diante de você.</p>
+    <div id="hero-btn" class="hero-btn"></div>
+    <p class="chip" id="state" role="status">Modo claro</p>
+  </header>
+
+  <section aria-labelledby="h-demo">
+    <h2 id="h-demo">Interface de exemplo</h2>
+    <div class="cards">
+      <article class="card"><h3>Superfície padrão</h3><p>Cartões, bordas e textos trocam de paleta junto com a animação.</p></article>
+      <article class="card alt"><h3>Superfície secundária</h3><p>Camadas com contraste próprio em cada tema.</p><button class="btn" type="button">Ação principal</button></article>
+      <article class="card"><h3>Formulário</h3><label>Seu nome<input type="text" placeholder="Digite aqui"></label></article>
+    </div>
+  </section>
+
+  <div class="duo">
+    <section class="panel" aria-labelledby="h-ctl">
+      <h2 id="h-ctl">Controles de teste</h2>
+      <div class="row">
+        <button class="btn" id="c-toggle" type="button">Alternar tema</button>
+        <button class="btn ghost" id="c-dn" type="button">Testar dia → noite</button>
+        <button class="btn ghost" id="c-nd" type="button">Testar noite → dia</button>
+      </div>
+      <label class="row"><input type="checkbox" id="c-anim" checked> Animação ativada</label>
+      <fieldset class="row"><legend>Velocidade</legend>
+        <label><input type="radio" name="speed" value="slow"> Lenta</label>
+        <label><input type="radio" name="speed" value="normal" checked> Normal</label>
+        <label><input type="radio" name="speed" value="fast"> Rápida</label>
+      </fieldset>
+      <div class="row"><button class="btn ghost" id="c-clear" type="button">Limpar preferência salva</button></div>
+    </section>
+    <section class="panel" aria-labelledby="h-inf">
+      <h2 id="h-inf">Informações</h2>
+      <dl>
+        <dt>Estado atual</dt><dd id="i-state"></dd>
+        <dt>Atributo</dt><dd><code id="i-attr"></code></dd>
+        <dt>Preferência salva</dt><dd><span id="i-saved"></span> <code>dn-theme</code></dd>
+        <dt>Animação</dt><dd>Terra em 3D com terminador, nuvens, luzes de cidades e revelação circular do novo tema.</dd>
+        <dt>Dispositivo</dt><dd><code id="i-dev"></code></dd>
+      </dl>
+    </section>
+  </div>
+
+  <section class="promo" aria-labelledby="h-promo">
+    <h2 id="h-promo">Crie seu próprio alternador de temas.</h2>
+    <p>Personalize o botão, escolha os efeitos visuais e gere gratuitamente os arquivos necessários para integrar o DAY &amp; NIGHT EXPERIENCE ao seu próprio site.</p>
+    <a class="cta" href="construtor/">CRIAR MEU ALTERNADOR</a>
+  </section>
+
+  <section class="use" aria-labelledby="h-use">
+    <h2 id="h-use">Use em seu site</h2>
+    <p>Importe o tema padrão direto do repositório, sem baixar nem enviar arquivos para outro repositório. Cole no HTML do seu site:</p>
+    <pre><code>&lt;!-- no &lt;head&gt;, antes do CSS do seu site (evita o "flash" de tema) --&gt;
+&lt;script src="https://eliseuangelos.github.io/day-night-experience/assets/js/theme-init.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://eliseuangelos.github.io/day-night-experience/component/day-night.css"&gt;
+
+&lt;!-- antes de &lt;/body&gt; --&gt;
+&lt;script src="https://eliseuangelos.github.io/day-night-experience/component/day-night.js"&gt;&lt;/script&gt;
+&lt;script&gt;DayNight.init({ position: 'top-right' });&lt;/script&gt;</code></pre>
+    <details>
+      <summary>Prefere um CDN? Use o jsDelivr</summary>
+      <pre><code>&lt;!-- no &lt;head&gt;, antes do CSS do seu site (evita o "flash" de tema) --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/eliseuangelos/day-night-experience@main/assets/js/theme-init.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/eliseuangelos/day-night-experience@main/component/day-night.css"&gt;
+
+&lt;!-- antes de &lt;/body&gt; --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/eliseuangelos/day-night-experience@main/component/day-night.js"&gt;&lt;/script&gt;
+&lt;script&gt;DayNight.init({ position: 'top-right' });&lt;/script&gt;</code></pre>
+      <p class="note">O <code>@main</code> entrega sempre a versão mais recente do repositório. Para travar uma versão, troque por uma tag, como <code>@v1.3.0</code> (crie a tag em Releases).</p>
+    </details>
+    <details>
+      <summary>Baixar ou clonar o repositório</summary>
+      <pre><code>git clone https://github.com/eliseuangelos/day-night-experience.git</code></pre>
+      <p class="note">Ou baixe o ZIP e copie <code>component/day-night.js</code> e <code>component/day-night.css</code> para o seu projeto.</p>
+    </details>
+    <ul class="links" aria-label="Links diretos">
+      <li><a href="https://github.com/eliseuangelos/day-night-experience" target="_blank" rel="noopener">Repositório</a></li>
+      <li><a href="https://github.com/eliseuangelos/day-night-experience/archive/refs/heads/main.zip">Baixar ZIP</a></li>
+      <li><a href="https://eliseuangelos.github.io/day-night-experience/component/day-night.css" target="_blank" rel="noopener">day-night.css</a></li>
+      <li><a href="https://eliseuangelos.github.io/day-night-experience/component/day-night.js" target="_blank" rel="noopener">day-night.js</a></li>
+      <li><a href="https://github.com/eliseuangelos/day-night-experience/blob/main/docs/COMO-USAR.md" target="_blank" rel="noopener">Manual de uso</a></li>
+    </ul>
+    <p class="note">Quer outras cores ou só o botão? Use o <a href="construtor/">construtor</a>.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>Desenvolvimento: <strong>Eliseu Fernandes Laurindo</strong> · Site pessoal e profissional: <a href="https://eliseuangelos.github.io/">eliseuangelos.github.io</a></p>
+  <nav class="foot-nav" aria-label="Links do projeto">
+    <a href="./" aria-current="page">Início</a>
+    <a href="construtor/">Construtor</a>
+    <a href="./#h-use">Use em seu site</a>
+    <a href="https://github.com/eliseuangelos/day-night-experience" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</footer>
+<script src="component/day-night.js"></script>
+<script src="assets/js/demo.js"></script>
+</body>
+</html>
